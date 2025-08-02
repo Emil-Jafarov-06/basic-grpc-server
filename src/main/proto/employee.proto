@@ -1,0 +1,57 @@
+syntax = "proto3";
+package com.demoProto;
+option java_multiple_files=true;
+option java_package="com.model";
+option java_outer_classname = "EmployeeProto";
+
+message Employee{
+  int64 id = 1;
+  string name = 2;
+  double salary = 3;
+  Department department = 4;
+  string addressMap = 5;
+  bool active = 6;
+  bytes profilePic = 7;
+}
+
+message Department{
+  int64 id = 1;
+  string name = 2;
+}
+
+message CreateDepartmentRequest{
+  string name = 1;
+}
+
+message GetByIdRequest{
+  int64 id = 1;
+}
+
+message CreateEmployeeRequest{
+  string name = 1;
+  double salary = 2;
+  int64 departmentId = 3;
+  string addressMap = 4;
+  bool active = 5;
+  bytes profilePic = 6;
+}
+
+message EmployeeList{
+  repeated Employee employees = 1;
+}
+
+message Empty{}
+
+service EmployeeService{
+
+  rpc getEmployeeById(GetByIdRequest) returns (Employee);
+
+  rpc getDepartmentById(GetByIdRequest) returns (Department);
+
+  rpc addEmployee(CreateEmployeeRequest) returns (Employee);
+
+  rpc addDepartment(CreateDepartmentRequest) returns (Department);
+
+  rpc getAllEmployees(Empty) returns (EmployeeList);
+
+}
